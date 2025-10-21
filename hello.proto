@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+service HelloService {
+  // unary RPC
+  rpc SayHello(LanguageRequest) returns (HelloReply) {}
+
+  // server streaming RPC
+  rpc StreamHello(LanguageRequest) returns (stream HelloReply) {}
+}
+
+message LanguageRequest {
+  // choose: "fr", "en", "ar"
+  string lang = 1;
+  // optional: name
+  string name = 2;
+  // how many greetings for streaming
+  int32 count = 3;
+}
+
+message HelloReply {
+  string message = 1;
+  int32 index = 2; // for streaming: which number
+}
